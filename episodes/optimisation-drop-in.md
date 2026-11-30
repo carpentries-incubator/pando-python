@@ -87,7 +87,7 @@ There are two libraries which copy the NumPy interface, but run the work on a GP
 
 Because the functions have the same names as NumPy's, existing NumPy code can often be moved to the GPU by changing a single import.
 
-Each GPU example in this episode has two tabs: one for DPNP and one for CuPy. Pick the one that matches your hardware; the tabs are linked, so your choice applies to every example on the page.
+Each GPU example in this episode has two tabs: one for DPNP and one for CuPy. Pick the one that matches your hardware; the tabs are linked, so your choice applies to every example on the page. Example outputs are included in-case your current machine isn't suitable.
 
 ::::::::::::::::::::::::::::::::::::: callout
 
