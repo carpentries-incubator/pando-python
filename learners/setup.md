@@ -62,12 +62,12 @@ pip install numpy scipy dpnp "modin[ray]"
 
 If you are using an Intel Mac, or WSL on Windows, install `"modin[dask]"` instead of `"modin[ray]"`.
 
-#### Intel GPU (DPNP)
+#### Intel GPU (dpnp)
 
-DPNP runs NumPy code on Intel GPUs, including the integrated graphics in most recent Intel laptops. It is only available for Linux and Windows. If you have a Mac, or a computer without Intel graphics, you can still follow the episode using the outputs provided.
+dpnp runs NumPy code on Intel GPUs, including the integrated graphics in most recent Intel laptops. It is only available for Linux and Windows. If you have a Mac, or a computer without Intel graphics, you can still follow the episode using the outputs provided.
 
 - **Windows**: the standard Intel graphics driver is usually already installed. If not, install the latest driver from [Intel's website](https://www.intel.com/content/www/us/en/download-center/home.html).
-- **Linux**: you need Intel's GPU compute driver. On Ubuntu 24.04 (and derivatives such as Linux Mint 22), the packages in the standard repositories are too old for DPNP, so install them from Intel's graphics PPA:
+- **Linux**: you need Intel's GPU compute driver. On Ubuntu 24.04 (and derivatives such as Linux Mint 22), the packages in the standard repositories are too old for dpnp, so install them from Intel's graphics PPA:
 
   ```sh
   sudo add-apt-repository -y ppa:kobuk-team/intel-graphics
@@ -77,7 +77,7 @@ DPNP runs NumPy code on Intel GPUs, including the integrated graphics in most re
 
   For other distributions, see [Intel's GPU driver installation guide](https://dgpu-docs.intel.com/).
 
-To check that DPNP can see your GPU, run:
+To check that dpnp can see your GPU, run:
 
 ```sh
 python -m dpctl --full-list

@@ -16,7 +16,7 @@ exercises: 20
 ::::::::::::::::::::::::::::::::::::: objectives
 
 - Understand what a GPU is and when using one will (and won't) help with performance.
-- Able to swap NumPy (and some SciPy) for DPNP or CuPy, and choose between them.
+- Able to swap NumPy (and some SciPy) for dpnp or CuPy, and choose between them.
 - Able to swap Pandas for Modin (CPU) or cuDF/hipDF (GPU), and explain how they differ.
 - Able to time GPU and Modin code correctly, by waiting for the work to finish where needed.
 
@@ -26,12 +26,12 @@ exercises: 20
 
 - This episode introduces several "drop-in replacement" libraries, where changing an `import` line (or adding one or two) is enough to move work onto different hardware:
 
-  - [DPNP](https://intelpython.github.io/dpnp/) runs NumPy code on Intel GPUs, including the integrated graphics found in most Intel laptops.
+  - [dpnp](https://intelpython.github.io/dpnp/) runs NumPy code on Intel GPUs, including the integrated graphics found in most Intel laptops.
   - [CuPy](https://cupy.dev/) The same but for Nvidia and some AMD gpus.
   - [Modin](https://modin.readthedocs.io/) runs Pandas code across all CPU cores (it does **not** use the GPU).
   - [cuDF](https://docs.nvidia.com/cudf/latest/) runs Pandas code on NVIDIA GPUs, and [hipDF](https://rocm.docs.amd.com/projects/hipDF/en/latest/), AMD's port of cuDF, does the same on AMD Instinct GPUs.
 
-- **The Numpy/Scipy examples are all "bi-lingual" between DPNP and CuPy.** This was a deliberate choice as provides the widest range of hardware support and allows most users to use there own laptops to run the examples. However, Unfortunately DPNP does not support apple silicon sorry MacOs people. with this in mind we have provided example outputs for each example so they can at least follow along. The examples and principles used in this material are near identical and fully transferable between CuPY and DPNP, you only need to change a few lines. So if you want to teach it with dedicated graphics hardware you can. Every GPU example is given in two tabs, "DPNP (Intel)" and "CuPy (NVIDIA or AMD)", each with its own measured output. The tabs are linked, so choosing CuPy once switches every example on the page.
+- **The Numpy/Scipy examples are all "bi-lingual" between dpnp and CuPy.** This was a deliberate choice as provides the widest range of hardware support and allows most users to use there own laptops to run the examples. However, Unfortunately dpnp does not support apple silicon sorry MacOs people. with this in mind we have provided example outputs for each example so they can at least follow along. The examples and principles used in this material are near identical and fully transferable between CuPY and dpnp, you only need to change a few lines. So if you want to teach it with dedicated graphics hardware you can. Every GPU example is given in two tabs, "dpnp (Intel)" and "CuPy (NVIDIA or AMD)", each with its own measured output. The tabs are linked, so choosing CuPy once switches every example on the page.
 
 - **The Pandas examples have three tabs: "Modin (any CPU)", "cuDF (NVIDIA)" and "hipDF (AMD)".** cuDF needs an NVIDIA GPU on Linux or WSL2, and hipDF currently only supports AMD Instinct datacenter GPUs, so many learners (Intel integrated graphics, Macs, Windows without WSL2) will not be able to run either. Modin is there to give them a non-GPU option that still fits the same workflow as the rest of the episode: change the import, warm up, wait for the work to finish when timing, and measure. **Stress that Modin is CPU only.** Its speed-ups come from using all the CPU cores, not from a GPU, which is why it helps with different operations to cuDF.
 
@@ -78,39 +78,39 @@ The example outputs shown were recorded on a laptop with:
 
 A more powerful integrated GPU, or a dedicated graphics card, may show very different results.
 
-## Change one import: NumPy on the GPU (DPNP or CuPy)
+## Change one import: NumPy on the GPU (dpnp or CuPy)
 
 There are two libraries which copy the NumPy interface, but run the work on a GPU:
 
-- [DPNP](https://intelpython.github.io/dpnp/) (the Data Parallel Extension for NumPy) is from Intel and runs on Intel GPUs, including the integrated graphics in most Intel laptops.
+- [dpnp](https://intelpython.github.io/dpnp/) (the Data Parallel Extension for NumPy) is from Intel and runs on Intel GPUs, including the integrated graphics in most Intel laptops.
 - [CuPy](https://cupy.dev/) runs on NVIDIA graphics cards (and, on Linux, some AMD cards).
 
 Because the functions have the same names as NumPy's, existing NumPy code can often be moved to the GPU by changing a single import.
 
-Each GPU example in this episode has two tabs: one for DPNP and one for CuPy. Pick the one that matches your hardware; the tabs are linked, so your choice applies to every example on the page. Example outputs are included in-case your current machine isn't suitable.
+Each GPU example in this episode has two tabs: one for dpnp and one for CuPy. Pick the one that matches your hardware; the tabs are linked, so your choice applies to every example on the page.
 
 ::::::::::::::::::::::::::::::::::::: callout
 
-## Which should I use: DPNP or CuPy?
+## Which should I use: dpnp or CuPy?
 
-If your computer has a dedicated NVIDIA graphics card (or a supported AMD card on Linux), [CuPy](https://cupy.dev/) is the better option. It is more mature than DPNP, and it has much wider support for NumPy and SciPy functions.
+If your computer has a dedicated NVIDIA graphics card (or a supported AMD card on Linux), [CuPy](https://cupy.dev/) is the better option. It is more mature than dpnp, and it has much wider support for NumPy and SciPy functions.
 
-DPNP's strength is that it runs on the integrated graphics found in most Intel laptops, so you can use it without a dedicated graphics card.
+dpnp's strength is that it runs on the integrated graphics found in most Intel laptops, so you can use it without a dedicated graphics card.
 
 Instructions to install both can be found on the [setup page](../learners/setup.md).
 
 :::::::::::::::::::::::::::::::::::::::::::::
 ::::::::::::::::::::::::::::::::::::: callout
 
-## Will DPNP work on my laptop?
+## Will dpnp work on my laptop?
 
-Note DPNP requires:
+Note dpnp requires:
 
 - Linux or Windows (unfortunately there is no macOS version),
 - an Intel GPU (most Intel laptops from the last few years have integrated graphics that qualify),
 - an up-to-date Intel graphics driver (see the [setup page](../learners/setup.md)).
 
-You can check whether DPNP can see your GPU by running:
+You can check whether dpnp can see your GPU by running:
 
 ```sh
 python -m dpctl --full-list
@@ -151,7 +151,7 @@ To run this on the GPU, we change `import numpy as np` to `import dpnp as np` (o
 
 ::::::::::::::::::::::::::::::::::::: group-tab
 
-### DPNP (Intel)
+### dpnp (Intel)
 
 ```python
 import dpnp as np
@@ -217,7 +217,7 @@ Because `np.random.random()` is now the GPU library's version, `image` is create
 
 ## Two important details
 
-**The GPU works in the background.** When you call a DPNP or CuPy function, Python asks the GPU to start the work and then immediately carries on to the next line, without waiting for it to finish. This is great for performance, but it means a timer could stop before the GPU has actually done the work! To pause Python until the GPU has finished, use `result.sycl_queue.wait()` with DPNP, or `cupy.cuda.Device().synchronize()` with CuPy. You only need this when timing code. Anything that needs the actual values, such as `print(result)`, waits automatically.
+**The GPU works in the background.** When you call a dpnp or CuPy function, Python asks the GPU to start the work and then immediately carries on to the next line, without waiting for it to finish. This is great for performance, but it means a timer could stop before the GPU has actually done the work! To pause Python until the GPU has finished, use `result.sycl_queue.wait()` with dpnp, or `cupy.cuda.Device().synchronize()` with CuPy. You only need this when timing code. Anything that needs the actual values, such as `print(result)`, waits automatically.
 
 **The first call is slow.** The first time a GPU function runs, the GPU code is prepared ("compiled") for your specific GPU. This is why the example calls `smooth()` once before timing it. In a real program this happens once, so it rarely matters.
 
@@ -227,11 +227,11 @@ Because `np.random.random()` is now the GPU library's version, `image` is create
 
 ## GPUs and floating point accuracy
 
-By default, numpy stores floating point numbers (decimals) with what is called 64-bit precision. Meanwhile Many GPUs, particularly Intel integrated graphics cannot work with 64-bit floating point numbers (`float64`, NumPy's default). On these devices DPNP will silently use 32-bit numbers (`float32`) instead.
+By default, NumPy stores floating point numbers (decimals) with what is called 64-bit precision. Meanwhile Many GPUs, particularly Intel integrated graphics cannot work with 64-bit floating point numbers (`float64`, NumPy's default). On these devices dpnp will silently use 32-bit numbers (`float32`) instead.
 
-**This sounds complicated**, fortunately, we don't need to go into technical details here. The plain English version is in numpy, calculations are by default accurate up 16 decimal places. However some GPUs are only accurate up to 7.
+**This sounds complicated**, fortunately, we don't need to go into technical details here. The plain English version is in NumPy, calculations are by default accurate up 16 decimal places. However some GPUs are only accurate up to 7.
 
-As such in these cases DPNP will silently continue and your calculations at a reduced accuracy. For many tasks this is fine, 7 decimal places is plenty accurate. However, if your results need high precision, you may wish to tread carefully. Fortunately, with DPNP you can check what the particular GPU you are using supports with:
+As such in these cases dpnp will silently continue and your calculations at a reduced accuracy. For many tasks this is fine, 7 decimal places is plenty accurate. However, if your results need high precision, you may wish to tread carefully. Fortunately, with dpnp you can check what the particular GPU you are using supports with:
 
 ```python
 import dpctl
@@ -240,9 +240,9 @@ print(dpctl.select_default_device().has_aspect_fp64)
 
 Thus, if this is a problem for your use case it may be worth putting in a check at the start to warn about any potential loss of accuracy.
 
-Note: This mainly affects DPNP on Intel integrated graphics. NVIDIA and AMD graphics cards used with CuPy do support `float64` at full accuracy, although on most consumer cards it is many times slower than `float32`. Therefore you may wish to consider if you really need the accuracy or if you can accept the trade-off for more performance.
+Note: This mainly affects dpnp on Intel integrated graphics. NVIDIA and AMD graphics cards used with CuPy do support `float64` at full accuracy, although on most consumer cards it is many times slower than `float32`. Therefore you may wish to consider if you really need the accuracy or if you can accept the trade-off for more performance.
 
-Note: In this episode we explicitly create data as `float32` everywhere using the `astype(np.float32)` method. This keeps everything comparable by forcing numpy to use 32-bit precision on CPU as well as GPU.
+Note: In this episode we explicitly create data as `float32` everywhere using the `astype(np.float32)` method. This keeps everything comparable by forcing NumPy to use 32-bit precision on CPU as well as GPU.
 
 :::::::::::::::::::::::::::::::::::::::::::::
 
@@ -252,7 +252,7 @@ A GPU is not magic, and on some hardware it can make code slower. The following 
 
 ::::::::::::::::::::::::::::::::::::: group-tab
 
-### DPNP (Intel)
+### dpnp (Intel)
 
 ```python
 import math
@@ -294,7 +294,7 @@ N = 10,000,000
   with_dpnp: 0.04210 s
 ```
 
-For 1,000 numbers, DPNP is approximately 66 times slower than NumPy, and even slower than the plain Python loop! For 10 million numbers, DPNP is no faster than NumPy on our example laptop.
+For 1,000 numbers, dpnp is approximately 66 times slower than NumPy, and even slower than the plain Python loop! For 10 million numbers, dpnp is no faster than NumPy on our example laptop.
 
 ### CuPy (NVIDIA or AMD)
 
@@ -351,13 +351,13 @@ Notice that switching from a Python loop to NumPy was a *20x* or more speed-up, 
 
 ### Copying data to and from the GPU
 
-Data must be copied between normal (CPU) memory and the GPU. This is generally handled automatically when you use a DPNP or CuPy function. However, these copies take time, so if you are doing multiple operations on GPU. Or doing some work on GPU and some more on CPU. It is generally best to move your data to the GPU once, do as much work there as possible, then copy the results back.
+Data must be copied between normal (CPU) memory and the GPU. This is generally handled automatically when you use a dpnp or CuPy function. However, these copies take time, so if you are doing multiple operations on GPU. Or doing some work on GPU and some more on CPU. It is generally best to move your data to the GPU once, do as much work there as possible, then copy the results back.
 
 The `asarray()` function (`dpnp.asarray()` or `cupy.asarray()`) copies a NumPy array to the GPU and `asnumpy()` (`dpnp.asnumpy()` or `cupy.asnumpy()`) copies a GPU array back to NumPy.
 
 ::::::::::::::::::::::::::::::::::::: group-tab
 
-### DPNP (Intel)
+### dpnp (Intel)
 
 ```python
 import numpy
@@ -426,7 +426,7 @@ for f in (fft_numpy, fft_gpu_data_already_there, fft_gpu_copy_every_time):
 ```
 
 ```output
-fft_numpy: 0.738 s
+fft_NumPy: 0.738 s
 fft_gpu_data_already_there: 0.006 s
 fft_gpu_copy_every_time: 0.057 s
 ```
@@ -453,11 +453,11 @@ And whatever you change, always time it on your own hardware!
 
 ## What about SciPy?
 
-DPNP's main focus is NumPy. Its support for SciPy is limited to a handful of functions inside `dpnp.scipy`, such as `dpnp.scipy.linalg.lu_factor()` and `lu_solve()` for solving systems of linear equations. CuPy has much wider SciPy support, inside `cupyx.scipy`. Where a function exists, the pattern is the same: swap the import.
+dpnp's main focus is NumPy. Its support for SciPy is limited to a handful of functions inside `dpnp.scipy`, such as `dpnp.scipy.linalg.lu_factor()` and `lu_solve()` for solving systems of linear equations. CuPy has much wider SciPy support, inside `cupyx.scipy`. Where a function exists, the pattern is the same: swap the import.
 
 ::::::::::::::::::::::::::::::::::::: group-tab
 
-### DPNP (Intel)
+### dpnp (Intel)
 
 ```python
 import numpy
@@ -473,12 +473,12 @@ b = numpy.random.random(N).astype(numpy.float32)
 # SciPy, on the CPU
 x = scipy.linalg.lu_solve(scipy.linalg.lu_factor(A), b)
 
-# DPNP, on the GPU
+# dpnp, on the GPU
 A_gpu, b_gpu = dpnp.asarray(A), dpnp.asarray(b)
 x_gpu = dpnp.scipy.linalg.lu_solve(dpnp.scipy.linalg.lu_factor(A_gpu), b_gpu)
 ```
 
-On our example laptop the DPNP version took 0.14 s, compared to 0.32 s for SciPy: a little over twice as fast, even though SciPy's linear algebra already uses every CPU core.
+On our example laptop the dpnp version took 0.14 s, compared to 0.32 s for SciPy: a little over twice as fast, even though SciPy's linear algebra already uses every CPU core.
 
 ### CuPy (NVIDIA or AMD)
 
@@ -528,7 +528,7 @@ def average_spectrum(signals):
 print(f"average_spectrum: {timeit(lambda: average_spectrum(signals), number=10) / 10:.3f} s")
 ```
 
-Convert it to use DPNP (or CuPy) and time both versions. Is the GPU version faster on your computer?
+Convert it to use dpnp (or CuPy) and time both versions. Is the GPU version faster on your computer?
 
 :::::::::::::::::::::::: hint
 
@@ -540,7 +540,7 @@ Remember the two details: wait for the GPU to finish before the timer stops, and
 
 ::::::::::::::: group-tab
 
-### DPNP (Intel)
+### dpnp (Intel)
 
 ```python
 import dpnp as np
@@ -563,7 +563,7 @@ On the laptop used for this episode:
 
 ```output
 NumPy: average_spectrum: 0.456 s
-DPNP:  average_spectrum: 0.312 s
+dpnp:  average_spectrum: 0.312 s
 ```
 
 The integrated GPU was about 1.5x faster than NumPy here. Your results may be completely different, and the integrated GPU may even be slower!
@@ -605,7 +605,7 @@ The key take away here is that changing the import is easy, but you should alway
 
 ## Faster Pandas: Modin (CPU) or cuDF/hipDF (GPU)
 
-There are also drop-in replacements for Pandas. Just like DPNP and CuPy, you switch them on with a line or two at the top of your script, and the rest of your code stays the same. We will look at three:
+There are also drop-in replacements for Pandas. Just like dpnp and CuPy, you switch them on with a line or two at the top of your script, and the rest of your code stays the same. We will look at three:
 
 - [Modin](https://modin.readthedocs.io/) does **not** use the GPU. Pandas normally does all its work on a single CPU core. Modin splits your DataFrame into pieces and works on them using *all* of your CPU cores at the same time. Most laptops have 4-16 cores, so for the right kind of work this can give a good speed-up, and it works on any laptop.
 - [cuDF](https://docs.nvidia.com/cudf/latest/) is from NVIDIA and runs Pandas code on NVIDIA graphics cards (Linux or WSL2 only).
@@ -796,7 +796,7 @@ Everything is faster, but by very different amounts. `apply()` went from almost 
 
 ## Waiting for the work to finish
 
-Just like DPNP and CuPy, Modin starts work and then lets Python carry on before it has finished. When *timing* Modin code, use `modin.utils.execute()` to wait for the work to complete, otherwise operations can appear to take almost no time at all. Starting Ray also takes a few seconds the first time Modin is used, which is why the example runs a small "warm-up" calculation first.
+Just like dpnp and CuPy, Modin starts work and then lets Python carry on before it has finished. When *timing* Modin code, use `modin.utils.execute()` to wait for the work to complete, otherwise operations can appear to take almost no time at all. Starting Ray also takes a few seconds the first time Modin is used, which is why the example runs a small "warm-up" calculation first.
 
 cuDF and hipDF are different. Even though the work happens on the GPU, in practice cuDF waits for the GPU to finish each Pandas operation before Python carries on. So, unlike CuPy's `synchronize()` or Modin's `execute()`, **no extra line is needed when timing cuDF or hipDF**. We checked this: adding `cupy.cuda.Device().synchronize()` to the cuDF example made no difference to the timings. Starting the GPU does take a moment the first time, so the cuDF and hipDF examples still have a warm-up.
 
@@ -973,11 +973,11 @@ The `map()` function returns text ("cold", "mild" or "warm"), which cuDF can't c
 ::::::::::::::::::::::::::::::::::::: keypoints
 
 - GPUs have thousands of simple cores and are good at doing the same calculation on large amounts of data, but copying data to the GPU and starting work there both have a cost.
-- DPNP can run NumPy code on Intel GPUs (including laptop integrated graphics) by changing `import numpy as np` to `import dpnp as np`. However, Its SciPy support is limited to a few functions.
+- dpnp can run NumPy code on Intel GPUs (including laptop integrated graphics) by changing `import numpy as np` to `import dpnp as np`. However, Its SciPy support is limited to a few functions.
 - CuPy does the same for NVIDIA (and, on Linux, some AMD) graphics cards with `import cupy as np`. If you have one, it is the better choice: it is more mature and covers much more of NumPy and SciPy (via `cupyx.scipy`).
 - Modin runs Pandas code across all CPU cores (not the GPU) by changing `import pandas as pd` to `import modin.pandas as pd`. It works on any computer, and helps most with row-by-row operations on large DataFrames.
 - cuDF (NVIDIA) and hipDF (AMD Instinct) run Pandas code on the GPU by adding `import cudf.pandas` and `cudf.pandas.install()` before `import pandas`. Anything they can't run on the GPU falls back to normal Pandas on the CPU, which `python -m cudf.pandas --profile` will show.
-- DPNP, CuPy and Modin work in the background, so wait for them to finish when timing code. cuDF and hipDF wait automatically.
+- dpnp, CuPy and Modin work in the background, so wait for them to finish when timing code. cuDF and hipDF wait automatically.
 - None of them help with small data, and results are very hardware dependent: always measure on your own computer.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
