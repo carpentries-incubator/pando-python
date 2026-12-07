@@ -6,6 +6,8 @@ title: Acknowledgements
 
 The development of this course was funded by the [University of Sheffield](https://www.sheffield.ac.uk) to support researchers working with their [Stanage](https://docs.hpc.shef.ac.uk/en/latest/stanage/index.html#gsc.tab=0) HPC system.
 
+The Bonus Episode: Drop-in Replacements for Faster NumPy and Pandas was created using funding from work package 2.3 of the [SHAREing project](https://shareing-dri.github.io/tasks/037-create-episode-Intro-acceleranted-computing/) .
+
 **Authorship**
 
 The initial materials were authored by [Robert Chisholm](https://www.sheffield.ac.uk/dcs/people/research-staff/robert-chisholm), with support from various colleagues within the University of Sheffield's [Research Software Engineering](https://rse.shef.ac.uk) and [Research IT](https://www.sheffield.ac.uk/it-services/research) teams.
@@ -14,6 +16,8 @@ Additional consulting was provided by James Kilbane, a close friend (and general
 [Jost Migenda](https://www.kcl.ac.uk/people/jost-migenda) from the [KCL e-Research department](https://www.kcl.ac.uk/research/facilities/e-research) contributed significant improvements and additions to the optimization episodes. They have also become a co-maintainer of the course.
 
 Anastasiia Shcherbakova and Mira Sarkis of [ICR-RSE](https://github.com/ICR-RSE-Group) contributed inspiration for the list append figure and a large number of typographic corrections and simplifications during the alpha phase of the course's development lifecycle.
+
+The Bonus Episode: Drop-in Replacements for Faster NumPy and Pandas was contributed by Ben Thorpe a Research software engineer at the [University of York](https://pure.york.ac.uk/portal/en/persons/ben-thorpe/)
 
 **Resources**
 
