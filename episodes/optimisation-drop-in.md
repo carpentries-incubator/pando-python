@@ -63,7 +63,19 @@ A GPU contains hundreds or thousands of small, simple cores that can all work on
 
 There are however, two things to keep in mind. Firstly the GPU usually has its own separate memory, so data must be copied to it before it can work, and copied back afterwards. Starting work on the GPU also has a small fixed "startup" cost. Therefore a GPU only wins when there is lots of data with *a lot* of work to do on each piece.
 
-![An animation of a CPU handing a large task to a GPU.](episodes/fig/what-a-gpu-does.gif){alt="An animation of a program that edits a photo in four steps: open the photo, resize it, brighten it and save it. The CPU, drawn as a chip with a few strong workers, does the first two steps itself. Step 3, brightening the photo, is a huge job, so the CPU sends it to the GPU, a chip with thousands of tiny workers. The photo slowly travels to the GPU one piece at a time, the GPU's workers all brighten it at the same moment, and the result travels slowly back to the CPU. During all of this the CPU sits idle, and a timeline bar along the bottom fills with 'Idle: waiting and doing nothing'. Once the result is back, the CPU wakes up and saves the photo. The final caption reads: GPUs are fast at big jobs, but the trips there and back are slow, and the CPU waits in between."}
+<video width="100%" controls>
+  <source src="fig/What a GPU Does.mp4" type="video/mp4">
+
+  Your browser does not appear to support the video tag.
+</video>
+
+<details>
+
+<summary>Video description and transcript</summary>
+
+A 30 second animation of a program that edits a photo in four steps: open the photo, resize it, brighten it and save it. The CPU, drawn as a chip with a few strong workers, does the first two steps itself. Step 3, brightening the photo, is a huge job, so the CPU sends it to the GPU, a chip with thousands of tiny workers. The photo slowly travels to the GPU one piece at a time, the GPU's workers all brighten it at the same moment, and then the result travels slowly back to the CPU. During all of this the CPU sits idle, and a timeline bar along the bottom fills with 'Idle: waiting and doing nothing'. Once the result is back, the CPU "wakes up" and saves the photo. The final caption reads: GPUs are fast at big jobs, but the trips there and back are slow, and the CPU waits in between.
+
+</details>
 
 The animation above shows this in action. The CPU works through the program, until it reaches a large task that the GPU is good at. The CPU then sends data over to the GPU for processing and waits for the result. Meanwhile, once the data arrives, the GPU does the work, then copies the result back to the CPU. The GPU itself is very fast, but if the trips there and back take too long, the CPU might have been better off doing the job itself.
 
