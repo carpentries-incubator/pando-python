@@ -61,7 +61,7 @@ Graphics processing units (GPUs) by comparison are specialised processors design
 
 A GPU contains hundreds or thousands of small, simple cores that can all work on the same calculation at once in parallel. Thus If you have the same operation that needs to be done thousands (or even millions) of times, a GPU can be a huge help.
 
-There are however, two things to keep in mind. Firstly the GPU usually has its own separate memory, so data must be copied to it before it can work, and copied back afterwards. Starting work on the GPU also has a small fixed "startup" cost. Therefore a GPU only wins when there is lots of data with *a lot* of work to do on each piece.
+There are however, a few things to keep in mind. Firstly the GPU usually has its own separate memory, so data must be copied to it before it can work, and copied back afterwards. Starting work on the GPU also has a small fixed "startup" cost. Therefore a GPU only wins when there is lots of data with *a lot* of work to do on each piece.
 
 <video width="100%" controls>
   <source src="fig/What a GPU Does.mp4" type="video/mp4">
@@ -79,7 +79,7 @@ A 30 second animation of a program that edits a photo in four steps: open the ph
 
 The animation above shows this in action. The CPU works through the program, until it reaches a large task that the GPU is good at. The CPU then sends data over to the GPU for processing and waits for the result. Meanwhile, once the data arrives, the GPU does the work, then copies the result back to the CPU. The GPU itself is very fast, but if the trips there and back take too long, the CPU might have been better off doing the job itself.
 
-Second, GPUs also vary between (and sometimes even within) manufactures as to what hardware and software they support. Whilst, we have tried our best to support the most common hardware setups, we cannot guarantee that every GPU will be able to work with all the examples in this episode. Therefore a good rule to follow is to always test and measure on *your* hardware before deciding if a change was worth it.
+Another thing to consider is that GPUs vary between (and sometimes even within) manufactures as to what hardware and software they support. Whilst, we have tried our best to support the most common hardware setups, we cannot guarantee that every GPU will be able to work with all the examples in this episode. Therefore a good rule to follow is to always test and measure on *your* hardware before deciding if a change was worth it.
 
 The example outputs shown were recorded on a laptop with:
 
