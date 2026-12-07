@@ -33,7 +33,7 @@ exercises: 20
 
 - **The Numpy/Scipy examples are all "bi-lingual" between dpnp and CuPy.** This was a deliberate choice as provides the widest range of hardware support and allows most users to use there own laptops to run the examples. However, Unfortunately dpnp does not support apple silicon sorry MacOs people. with this in mind we have provided example outputs for each example so they can at least follow along. The examples and principles used in this material are near identical and fully transferable between CuPY and dpnp, you only need to change a few lines. So if you want to teach it with dedicated graphics hardware you can. Every GPU example is given in two tabs, "dpnp (Intel)" and "CuPy (NVIDIA or AMD)", each with its own measured output. The tabs are linked, so choosing CuPy once switches every example on the page.
 
-- **The Pandas examples have three tabs: "Modin (any CPU)", "cuDF (NVIDIA)" and "hipDF (AMD)".** cuDF needs an NVIDIA GPU on Linux or WSL2, and hipDF currently only supports AMD Instinct datacenter GPUs, so many learners (Intel integrated graphics, Macs, Windows without WSL2) will not be able to run either. Modin is there to give them a non-GPU option that still fits the same workflow as the rest of the episode: change the import, warm up, wait for the work to finish when timing, and measure. **Stress that Modin is CPU only.** Its speed-ups come from using all the CPU cores, not from a GPU, which is why it helps with different operations to cuDF.
+- **The Pandas examples have three tabs: "Modin (any CPU)", "cuDF (NVIDIA)" and "hipDF (AMD)".** cuDF needs an NVIDIA GPU on Linux or WSL2, and hipDF currently only supports AMD Instinct data center GPUs, so many learners (Intel integrated graphics, Macs, Windows without WSL2) will not be able to run either. Modin is there to give them a non-GPU option that still fits the same workflow as the rest of the episode: change the import, warm up, wait for the work to finish when timing, and measure. **Stress that Modin is CPU only.** Its speed-ups come from using all the CPU cores, not from a GPU, which is why it helps with different operations to cuDF.
 
 - cuDF and hipDF are used in "accelerator mode" (`import cudf.pandas; cudf.pandas.install()` before `import pandas`), which falls back to normal Pandas for anything that can't run on the GPU. hipDF is also imported as `cudf`, so the code in the two GPU tabs is identical.
 
@@ -453,7 +453,7 @@ And whatever you change, always time it on your own hardware!
 
 ## What about SciPy?
 
-dpnp's main focus is NumPy. Its support for SciPy is limited to a handful of functions inside `dpnp.scipy`, such as `dpnp.scipy.linalg.lu_factor()` and `lu_solve()` for solving systems of linear equations. CuPy has much wider SciPy support, inside `cupyx.scipy`. Where a function exists, the pattern is the same: swap the import.
+dpnp's main focus is NumPy. Its support for SciPy is limited to a handful of functions inside `dpnp.scipy`, such as `dpnp.scipy.linalg.lu_factor()` and `lu_solve()` for solving systems of linear equations. CuPy has much wider SciPy support, inside `cupyx.scipy`. Where a function exists, the pattern is the same: swap the import. That is replace `import scipy.linalg` with `import dpnp.scipy.linalg`.
 
 ::::::::::::::::::::::::::::::::::::: group-tab
 
@@ -609,7 +609,7 @@ There are also drop-in replacements for Pandas. Just like dpnp and CuPy, you swi
 
 - [Modin](https://modin.readthedocs.io/) does **not** use the GPU. Pandas normally does all its work on a single CPU core. Modin splits your DataFrame into pieces and works on them using *all* of your CPU cores at the same time. Most laptops have 4-16 cores, so for the right kind of work this can give a good speed-up, and it works on any laptop.
 - [cuDF](https://docs.nvidia.com/cudf/latest/) is from NVIDIA and runs Pandas code on NVIDIA graphics cards (Linux or WSL2 only).
-- [hipDF](https://rocm.docs.amd.com/projects/hipDF/en/latest/) is AMD's version of cuDF, for AMD Instinct GPUs.
+- [hipDF](https://rocm.docs.amd.com/projects/hipDF/en/latest/) is AMD's version of cuDF, note at the time of writing this currently is linux only and only supports a small number of AMD Instinct (Data Center) GPUs. See the [setup](../learners/setup.md#amd-gpu-hipdf-optional-linux-only) page or the hipDF[Docs](https://rocm.docs.amd.com/projects/hipDF/en/latest/install/hipDF-support.html) for a complete list of supported devices.
 
 Each Pandas example has three tabs, one for each library. If you don't have a suitable GPU, choose the Modin tab.
 
@@ -752,7 +752,7 @@ Notice that just using Pandas 3 (28.70 s, above) runs `apply()` faster than Modi
 
 ### cuDF (NVIDIA) or hipDF (AMD)
 
-Note for AMD users: the hipDf code is identical to the cuDF version. However you will need to remember to run `export HSA_XNACK=1` before starting Python. This is not needed for Nvidia users.
+Note for AMD users: the hipDF code is identical to the cuDF version. However you will need to remember to run `export HSA_XNACK=1` before starting Python. This is not needed for Nvidia users.
 
 ```python
 import time

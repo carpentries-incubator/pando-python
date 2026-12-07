@@ -115,7 +115,7 @@ See [NVIDIA's installation guide](https://docs.nvidia.com/datascience/install/) 
 
 #### AMD GPU (hipDF, optional, Linux only)
 
-hipDF is AMD's version of cuDF. **It currently only supports AMD Instinct datacenter GPUs** (MI210, MI250, MI300X, MI325X and MI355X), so in practice you will only find it on HPC systems; consumer Radeon cards are not supported. It needs Linux (Ubuntu 22.04 or 24.04) and [ROCm 10](https://rocm.docs.amd.com/projects/install-on-linux/en/latest/install/quick-start.html). Install it into its own environment, separate from cuDF:
+hipDF is AMD's version of cuDF. **It currently only supports AMD Instinct datacenter GPUs** (specifically MI210, MI250, MI300X, MI325X and MI355X), so in practice you will only find it on HPC systems; consumer Radeon cards are not supported. It needs Linux (Ubuntu 22.04 or 24.04) and [ROCm 10](https://rocm.docs.amd.com/projects/install-on-linux/en/latest/install/quick-start.html). Install it into its own environment, separate from cuDF:
 
 ```sh
 conda create --name prof_opt_hipdf python=3.12
