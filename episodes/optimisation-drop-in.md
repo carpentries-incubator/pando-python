@@ -347,7 +347,7 @@ Two things stand out:
 - **Small amounts of data are slower on the GPU.** Each operation has a fixed cost for starting work on the GPU, which for small amounts of data can easily take longer than the work itself.
 - **Simple calculations may not benefit on integrated graphics.** Each operation here does very little maths per number, so the time is mostly spent reading and writing memory. An integrated GPU shares the same memory as the CPU, so it has little or no advantage. A dedicated graphics card, with its own fast memory, still does well.
 
-Notice that switching from a Python loop to NumPy was a *20x* or more speed-up, which is a reminder that vectorising your code with NumPy is the first, and often the biggest, step.
+Notice that switching from a Python loop to NumPy was a *20x* or more speed-up, which is a reminder that using [array broadcasting](optimisation-numpy.md#array-broadcasting) with NumPy is the first, and often the biggest, step.
 
 ### Copying data to and from the GPU
 
